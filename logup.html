@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social Media</title>
+    <meta name="description" content="Post For You — crie sua conta.">
+    <title>Cadastrar-se • Post For You</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
     <link rel="stylesheet" href="./styles/login.css">
 </head>
@@ -19,22 +20,33 @@
             <h1>post for you</h1>
         </div>
         <div class="form">
-            <form>
+            <form onsubmit="return false;">
                 <label for="user">Username</label>
-                <input name="user" type="text">
-                
+                <input name="user" type="text" placeholder="Nome de usuário" autocomplete="username">
+
                 <label for="email">Email</label>
-                <input name="email" type="email">
-                
+                <input name="email" type="email" placeholder="E-mail" autocomplete="email">
+
                 <label for="pass">Password</label>
-                <input name="pass" type="password">
-                <p>Já possui uma <a href="login.html">conta</a> ?</p>
+                <input name="pass" type="password" placeholder="Senha" autocomplete="new-password">
             </form>
+            <p class="auth-error" role="alert"></p>
             <div class="foot-button">
-                <button name="submit">Sign up</button>
+                <button name="submit">Cadastrar-se</button>
             </div>
+            <div class="divider">OU</div>
+            <button class="demo-link" id="demo-login" type="button">
+                <i class="material-icons">visibility</i> Ver demonstração sem login
+            </button>
         </div>
     </div>
+
+    <div class="auth-switch">
+        Já possui uma conta? <a href="login.html">Entrar</a>
+    </div>
+
+    <p class="app-note">Cadastre-se para compartilhar suas fotos como posts<br>e ver as fotos de outros usuários.</p>
+
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="app/logup.js"></script>
 </body>

@@ -1,83 +1,131 @@
-* {
-    margin: 0;
-    padding: 0;
-    outline: 0;
-    box-sizing: border-box;
+/* post-for-you — redesign Instagram-like (login / signup)
+   Centered card, same form fields and endpoints as the original. */
+
+* { margin: 0; padding: 0; outline: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #000;
+  --border: #262626;
+  --text: #f5f5f5;
+  --muted: #a8a8a8;
+  --accent: #0095f6;
+  --input-bg: #fafafa;
 }
 
-body{
-    font-family: 'Roboto', sans-serif;
-    background: #121214;
-    -webkit-font-smoothing: antialiased;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 12px;
 }
 
-h1, i {
-    color:white;
-}
-.content{
-    display: flex;
-    flex-direction: column;
-    width: 30%;
-    height: 60%;
-    border-radius: 20px;
-    background-color: #3D3C42;
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+.content {
+  width: 100%;
+  max-width: 350px;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 36px 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-input, button, label {
-    color: white;
-    font: 400 18px Roboto, sans-serif;
+.header { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 28px; }
+.header .material-icons { font-size: 30px; color: var(--text); }
+.header h1 {
+  font-family: "Grand Hotel", cursive;
+  font-size: 38px; font-weight: 400;
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
-form input{
-    width: 90%;
-    height: 40px;
-    color: #333;
-    border: 1px solid #dcdce6c0;
-    border-radius: 8px;
-    padding: 0 24px;
-    margin: 8px 15px;
+.form { width: 100%; }
+.form form { display: flex; flex-direction: column; gap: 6px; }
+.form label {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.form input {
+  width: 100%;
+  height: 40px;
+  color: #262626;
+  background: var(--input-bg);
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
+  padding: 0 12px;
+  font: 400 14px Roboto, sans-serif;
+}
+.form input:focus { border-color: var(--muted); }
+.form input::placeholder { color: #737373; }
+
+.form p { font-size: 14px; color: var(--muted); text-align: center; margin-top: 14px; line-height: 1.4; }
+.form p a { color: var(--accent); }
+
+.foot-button { width: 100%; margin-top: 14px; }
+.foot-button button {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 0;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.foot-button button:disabled { opacity: .55; cursor: default; }
+
+.divider {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  color: var(--muted); font-size: 13px; font-weight: 600; margin: 20px 0 14px;
+}
+.divider::before, .divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--border);
 }
 
-p{
-    font-size: 11pt;
-    color: #fff;
-    margin: 0px 20px;
+.demo-link {
+  background: none; border: none; color: var(--text);
+  font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px;
 }
+.demo-link .material-icons { font-size: 18px; }
 
-a{
-    color:#57c5e6 ;
-    text-decoration: none;
+.auth-switch {
+  width: 100%; max-width: 350px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 12px;
 }
+.auth-switch a { color: var(--accent); }
 
-label{
-    margin: 0 15px;
+.auth-error {
+  display: none;
+  width: 100%;
+  color: #ed4956;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.4;
 }
+.auth-error.show { display: block; }
 
-.header{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 30%;
-}
+.app-note { color: #737373; font-size: 12px; text-align: center; margin-top: 18px; max-width: 350px; line-height: 1.5; }
 
-button{
-    background-color: #8257E6;
-    border-style: none;
-    border-radius: 5px;
-    padding: 5px 20px;
-    margin-top: 10px;
-}
-.foot-button{
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding: 10px;
-}
-i {
-    margin: 10px;
+@media (max-width: 450px) {
+  .content, .auth-switch { border: none; }
+  body { justify-content: flex-start; padding-top: 48px; }
 }
