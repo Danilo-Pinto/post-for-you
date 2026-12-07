@@ -1,31 +1,32 @@
 <?php
 include('./settings/database.php');
 include('./settings/erroMsg.php');
+include('./settings/auth.php');
 
-$id_post = mysqli_real_escape_string($mysqli, $_POST['id_post']);
-$token = apache_request_headers()['Authorization'];
+$id_post = $_POST['id_post'];
+$token = apache_request_headers()['Authorization'] ?? '';
 
 if($token == "" || $id_post == ""){
     header('HTTP/1.1 400');
 }else{
-    $user = mysqli_fetch_assoc(mysqli_query($mysqli, "SELECT username FROM login WHERE token='$token'"))['username'];
-    
-    $result = mysqli_query($mysqli,"DELETE FROM posts WHERE id = '$id_post' AND author = '$user'");
+    $user = userFromToken($mysqli, $token);
 
-    if($result){
-        header('HTTP/1.1 200 OK');
+    if($user === null){
+        erroMsg("Não autorizado");
     }else{
-        erroMsg("Algo deu errado!");
+        $stmt = mysqli_prepare($mysqli, "DELETE FROM posts WHERE id = ? AND author = ?");
+        $id = intval($id_post);
+        mysqli_stmt_bind_param($stmt, "is", $id, $user);
+        $result = mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        if($result){
+            header('HTTP/1.1 200 OK');
+        }else{
+            erroMsg("Algo deu errado!");
+        }
     }
 
 }
-
-
-
-
-
-
-
-
 
 ?>
