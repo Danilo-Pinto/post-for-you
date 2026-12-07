@@ -5,6 +5,8 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![CI](https://github.com/Danilo-Pinto/post-for-you/actions/workflows/ci.yml/badge.svg)
+
 An **Instagram-style photo-sharing web app** — save your photos as social-network
 posts, browse other users' posts, and manage your profile. Built with HTML, CSS,
 JavaScript, PHP and MySQL.
