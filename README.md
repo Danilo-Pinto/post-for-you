@@ -13,8 +13,9 @@ JavaScript, PHP and MySQL.
 > Open [`login.html`](https://post-for-you.infinityfreeapp.com/login.html) and
 > click **"Ver demonstração sem login"** to explore the demo feed without an account.
 
-README banner (1280×640, designed in Canva):
-[View banner in Canva](https://www.canva.com/d/v3QHK-7GtMX_7sl)
+![Post For You banner](assets/banner.png)
+
+> Banner 1280×640, designed in Canva — [view and edit it in Canva](https://www.canva.com/d/v3QHK-7GtMX_7sl).
 
 ## Features
 
