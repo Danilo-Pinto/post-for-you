@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    name: Syntax and sanity checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in app/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+
+      - name: Lint PHP files
+        run: |
+          for f in *.php settings/*.php; do
+            echo "Linting $f"
+            php -l "$f"
+          done
+
+      - name: Check no localhost API URLs remain in JS
+        run: |
+          if grep -rn "http://localhost/" app/*.js; then
+            echo "ERROR: localhost API URLs found in app/*.js"
+            exit 1
+          fi
+          echo "No localhost API URLs in app/*.js"
+
+      - name: Check required files exist
+        run: |
+          for f in index.html login.html logup.html profile.html \
+                   app/index.js app/profile.js app/login.js app/logup.js app/common.js \
+                   styles/index.css styles/profile.css styles/login.css \
+                   login.php logup.php view_posts.php profile.php \
+                   create_post.php delete_post.php \
+                   settings/database.php settings/migrates.sql \
+                   README.md LICENSE; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
+          echo "All required files present"
