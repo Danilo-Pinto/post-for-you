@@ -1,10 +1,14 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Post For You" width="100%" />
+</p>
+
 # Post For You
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![HTML5](assets/badges/html5.svg)
+![CSS3](assets/badges/css3.svg)
+![JavaScript](assets/badges/javascript.svg)
+![PHP](assets/badges/php.svg)
+![MySQL](assets/badges/mysql.svg)
 ![CI](https://github.com/Danilo-Pinto/post-for-you/actions/workflows/ci.yml/badge.svg)
 
 An **Instagram-style photo-sharing web app** — save your photos as social-network
@@ -15,9 +19,7 @@ JavaScript, PHP and MySQL.
 > Open [`login.html`](https://post-for-you.infinityfreeapp.com/login.html) and
 > click **"Ver demonstração sem login"** to explore the demo feed without an account.
 
-![Post For You banner](assets/banner.png)
-
-> Banner 1280×640, designed in Canva — [view and edit it in Canva](https://www.canva.com/d/v3QHK-7GtMX_7sl).
+> Banner designed in Canva — [view and edit it in Canva](https://www.canva.com/d/v3QHK-7GtMX_7sl).
 
 ## Features
 
@@ -39,6 +41,43 @@ JavaScript, PHP and MySQL.
 - **Likes, comments, saved posts and seen stories** are stored in the browser
   (`localStorage`); the PHP API has no likes/comments endpoint, so these are
   client-side only.
+
+## Security
+
+- **Passwords** are stored with `password_hash()` (bcrypt by default)
+  and checked with `password_verify()` — never in plain text or md5.
+- **Session tokens** are random 64-character values generated at
+  sign-up; authenticated endpoints resolve the user from the token
+  (`settings/auth.php`) instead of trusting a username sent by the client.
+- **Prepared statements** on every query that receives user input,
+  which prevents SQL injection.
+- **Ownership checks:** deleting a post only works for its author
+  (`DELETE ... WHERE id = ? AND author = ?`).
+- **Upload validation:** uploaded files are checked with
+  `getimagesize()` before being stored.
+
+## API endpoints
+
+All endpoints are PHP files at the project root and answer with JSON
+or plain status messages consumed by the front-end scripts in `app/`.
+
+| Endpoint | Method | Auth | Description |
+| --- | --- | --- | --- |
+| `logup.php` | POST | — | Create account (username, email, password) |
+| `login.php` | POST | — | Log in and receive the session token |
+| `view_posts.php` | GET | — | Feed: latest posts with author data |
+| `profile.php` | POST | token | Profile data and the user's posts |
+| `create_post.php` | POST | token | Upload a photo with a title |
+| `delete_post.php` | POST | token | Delete one of your own posts |
+
+## Project status
+
+The live demo runs the full interface in **demo mode** (example posts,
+no account needed). The PHP/MySQL backend in this repository is
+complete, but the demo host's database connection is still being wired
+up, so real sign-up/login on the public demo may fall back to demo
+content. Running locally with PHP + MySQL (below) exercises the real
+backend end to end.
 
 ## Tech stack
 
@@ -113,8 +152,11 @@ API endpoints: `login.php`, `logup.php`, `view_posts.php`, `profile.php`,
 
 ## Screenshots
 
-See the app live at https://post-for-you.infinityfreeapp.com/ — feed with
-stories, Reels viewer, and the 3-column profile grid.
+The fastest way to see the interface is the live demo:
+https://post-for-you.infinityfreeapp.com/ — open `login.html`, click
+**"Ver demonstração sem login"** and explore the feed with stories, the
+Reels viewer and the 3-column profile grid. The demo needs no account
+and shows example posts when the backend is unreachable.
 
 ## Author
 
